@@ -1,0 +1,29 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Bullet : MonoBehaviour
+{
+    public float speed = 20f;
+    public Rigidbody2D rb;
+    private TrailRenderer trail;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        trail = GetComponent<TrailRenderer>();
+        rb = GetComponent<Rigidbody2D>();
+        Destroy(gameObject, .1f);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+         Vector2 screenPosition = Mouse.current.position.ReadValue();
+        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
+        Vector3 finalVelocity = new Vector3(mouseWorldPosition.x, mouseWorldPosition.y, mouseWorldPosition.z);
+        rb.linearVelocity = finalVelocity * speed;
+
+    
+        }
+    }
+
