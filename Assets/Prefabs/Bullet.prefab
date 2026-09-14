@@ -232,3 +232,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 50
   rb: {fileID: 0}
+  ShieldCharge: {fileID: 8282443058292510897, guid: e4e417430f196f544ba4f461ca55bfef, type: 3}

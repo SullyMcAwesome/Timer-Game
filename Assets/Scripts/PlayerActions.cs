@@ -46,7 +46,7 @@ public class PlayerActions : MonoBehaviour
         {
             finalVelocity.y = speed;
         }
-
+        
         rb.linearVelocity = finalVelocity;
 
         Vector3 playerPosition = transform.position;

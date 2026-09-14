@@ -18,7 +18,7 @@ public class EnemySpawn : MonoBehaviour
         if (spawntimer <= 0f)
         {
             
-
+            spawntimer = 10f;
         }
 
 

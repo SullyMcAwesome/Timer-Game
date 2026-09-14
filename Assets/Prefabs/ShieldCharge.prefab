@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2063840348339313057}
   - component: {fileID: 9195624340166698955}
   m_Layer: 0
-  m_Name: Shield Charge
+  m_Name: ShieldCharge
   m_TagString: Shield
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
