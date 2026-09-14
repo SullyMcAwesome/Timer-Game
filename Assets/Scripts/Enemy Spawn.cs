@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public class EnemywithPrize : MonoBehaviour
+public class EnemySpawn : MonoBehaviour
 {
+    public float spawntimer = 1f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -11,6 +13,15 @@ public class EnemywithPrize : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        spawntimer -= Time.deltaTime;
+
+        if (spawntimer <= 0f)
+        {
+            
+
+        }
+
+
+
     }
 }

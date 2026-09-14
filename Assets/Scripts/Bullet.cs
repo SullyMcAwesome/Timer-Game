@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -22,7 +23,7 @@ public class Bullet : MonoBehaviour
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
         Vector3 finalVelocity = new Vector3(mouseWorldPosition.x, mouseWorldPosition.y, mouseWorldPosition.z);
         rb.linearVelocity = finalVelocity * speed;
-
+        
     
         }
     }

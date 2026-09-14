@@ -7,14 +7,15 @@ TagManager:
   - wall
   - Enemy
   - Shield
+  - Enemy Drop
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - background
   - Water
   - UI
-  - background
+  - 
   - 
   - 
   - 
