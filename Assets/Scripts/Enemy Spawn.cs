@@ -6,10 +6,10 @@ public class EnemySpawn : MonoBehaviour
     public GameObject Enemy;
     public GameObject enemyWithPrize;
 
-    public float minX = -9f;
-    public float maxX = 9f;
-    public float minY = -5f;
-    public float maxY = 5f;
+    public float minX = -8f;
+    public float maxX = 8f;
+    public float minY = -4.5f;
+    public float maxY = 4.5f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

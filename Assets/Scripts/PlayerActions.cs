@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class PlayerActions : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class PlayerActions : MonoBehaviour
     public GameObject bullet;
     public SpriteRenderer spriteRenderer;
     public float lifetimer = 10f;
+     [Header("UI Component")]
+    public TMP_Text timerText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,9 +30,13 @@ public class PlayerActions : MonoBehaviour
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
         Vector2 direction = (Vector2)mouseWorldPosition - (Vector2)transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-         transform.rotation = Quaternion.Euler(0, 0, angle-90);
+         transform.rotation = Quaternion.Euler(0, 0, angle-90); //the way I looked it up had the rotation off by 90 degrees, so the -90 there is my correction.
 
          lifetimer -= Time.deltaTime;
+        int minutes = Mathf.FloorToInt(lifetimer / 60f);
+        int seconds = Mathf.FloorToInt(lifetimer % 60f);
+        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+         
          if (lifetimer <= 0){
          SceneManager.LoadScene("GameOver");
          }
