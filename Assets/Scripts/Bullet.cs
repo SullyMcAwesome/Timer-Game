@@ -31,12 +31,14 @@ public class Bullet : MonoBehaviour
         if (collision.gameObject.tag == "Enemy")
         {
             Destroy(collision.gameObject);
+            
         }
         if (collision.gameObject.tag == "Enemy Drop")
         {
             
             Instantiate(ShieldCharge, collision.gameObject.transform.position, collision.gameObject.transform.rotation);
             Destroy(collision.gameObject);
+           
            
         }
     }

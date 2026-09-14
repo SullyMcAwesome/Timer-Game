@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerActions : MonoBehaviour
 {
@@ -8,8 +9,8 @@ public class PlayerActions : MonoBehaviour
     public Rigidbody2D rb;
     public float chargetimer = 1f;
     public GameObject bullet;
-    public Transform gun;
     public SpriteRenderer spriteRenderer;
+    public float lifetimer = 10f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,6 +28,13 @@ public class PlayerActions : MonoBehaviour
         Vector2 direction = (Vector2)mouseWorldPosition - (Vector2)transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
          transform.rotation = Quaternion.Euler(0, 0, angle-90);
+
+         lifetimer -= Time.deltaTime;
+         if (lifetimer <= 0){
+         SceneManager.LoadScene("GameOver");
+         }
+
+
 
       Vector3 finalVelocity = new Vector3(0, 0, 0);
 
@@ -70,13 +78,22 @@ public class PlayerActions : MonoBehaviour
             if (chargetimer <= 0)
             {
 
-                Instantiate(bullet, gun.position, gun.rotation);
+                Instantiate(bullet, transform.position, transform.rotation);
                 chargetimer = 1f;
             }
             else
             {
                 chargetimer = 1f;
             }
+            
         }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+    if (collision.gameObject.tag == "Shield")
+    {
+    lifetimer += 10f;
+    Destroy(collision.gameObject);
+    }
     }
 }
