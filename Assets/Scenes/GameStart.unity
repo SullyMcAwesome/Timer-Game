@@ -598,11 +598,31 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Controls: Use WASD to move\nHold left click for one second, then release
-    to fire\nYour ship will turn blue when it is ready to fire\n\nObjects will spawn
-    periodically\nOne object will have a green pickup \nthat will extend your life
-    time\nYour remaining time is displayed in the bottom right\nIf your time runs
-    out, game over\n\nLeft Click to begin\n"
+  m_text: 'Controls: Use WASD to move
+
+    Left Click to fire
+
+
+    Enemies will
+    spawn in waves
+
+    There will be more enemies each wave
+
+    One enemy will
+    have a shield pickup
+
+    This will reset your timer to 30 seconds
+
+    Taking
+    damage will reduce your timer by 2 seconds
+
+    If your timer runs out, it''s
+    game over
+
+
+    Left Click to begin
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

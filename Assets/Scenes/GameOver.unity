@@ -299,7 +299,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 526399844}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0d1e43d17b4ec6b4db19d28bb1c85950, type: 3}
+  m_Script: {fileID: 11500000, guid: 1512e48701750144b83429c201cef1ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameRestart
 --- !u!1 &597903141

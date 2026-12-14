@@ -1,18 +1,16 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using TMPro;
 
-public class PlayerActions : MonoBehaviour
+public class PlayerController : MasterController
 {
-    public float speed = 5;
-    public Rigidbody2D rb;
-    public float chargetimer = 1f;
-    public GameObject bullet;
-    public SpriteRenderer spriteRenderer;
-    public float lifetimer = 10f;
-     [Header("UI Component")]
+    public AudioSource audioSource;
+    public AudioClip laser;
+    public Transform firePoint;
+    [Header("UI Component")]
     public TMP_Text timerText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -20,6 +18,10 @@ public class PlayerActions : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer =GetComponent<SpriteRenderer>();
+        shootCooldown = 0f;
+        lifetimer = 30f;
+        speed = 5;
+ 
     }
 
     // Update is called once per frame
@@ -36,11 +38,11 @@ public class PlayerActions : MonoBehaviour
         int minutes = Mathf.FloorToInt(lifetimer / 60f);
         int seconds = Mathf.FloorToInt(lifetimer % 60f);
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
-         
+         shootCooldown -= Time.deltaTime;
          if (lifetimer <= 0){
          SceneManager.LoadScene("GameOver");
          }
-
+         
 
 
       Vector3 finalVelocity = new Vector3(0, 0, 0);
@@ -66,41 +68,38 @@ public class PlayerActions : MonoBehaviour
 
         Vector3 playerPosition = transform.position;
 
-        if (Mouse.current.leftButton.isPressed)
+        if (Mouse.current.leftButton.isPressed && shootCooldown < 0)
         {
-            chargetimer -= Time.deltaTime;
+            Shoot();
         }
 
-        if (chargetimer <= 0)
-        {
-            spriteRenderer.color = Color.blue;
-        }
-        else
-        {
-            spriteRenderer.color = Color.white;
-        }
-
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
-        {
-            if (chargetimer <= 0)
-            {
-
-                Instantiate(bullet, transform.position, transform.rotation);
-                chargetimer = 1f;
-            }
-            else
-            {
-                chargetimer = 1f;
-            }
+       
             
-        }
+        
     }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.gameObject.tag == "EnemyBullet")
+        {
+            TakeDamage();
+        }
+  
     if (collision.gameObject.tag == "Shield")
     {
-    lifetimer += 10f;
+    lifetimer = 30f;
     Destroy(collision.gameObject);
     }
+    }
+    public void Shoot() 
+    {
+        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        audioSource.PlayOneShot(laser);
+        shootCooldown = .25f;
+    }
+    public void TakeDamage() 
+    {
+        lifetimer -= 2f;
+    
     }
 }

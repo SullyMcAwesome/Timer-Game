@@ -8,6 +8,8 @@ TagManager:
   - Enemy
   - Shield
   - Enemy Drop
+  - EnemyBullet
+  - PlayerBullet
   layers:
   - Default
   - TransparentFX
