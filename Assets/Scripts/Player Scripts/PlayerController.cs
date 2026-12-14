@@ -84,6 +84,7 @@ public class PlayerController : MasterController
         if (collision.gameObject.tag == "EnemyBullet")
         {
             TakeDamage();
+            audioSource.PlayOneShot(thud);
         }
   
     if (collision.gameObject.tag == "Shield")
@@ -101,6 +102,6 @@ public class PlayerController : MasterController
     public void TakeDamage() 
     {
         lifetimer -= 2f;
-        audioSource.PlayOneShot(thud);
+    
     }
 }
