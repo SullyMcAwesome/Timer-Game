@@ -14,7 +14,8 @@ public class TurretEnemyController : MobileEnemyController
         shootCooldown -= Time.deltaTime;
         if (lifetimer <= 0)
         {
-            Destroy(gameObject);
+            Die();
+
         }
         if (shootCooldown <= 0)
         {

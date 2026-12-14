@@ -23,8 +23,10 @@ public class LootEnemyController : MobileEnemyController
         }
         if (lifetimer <= 0)
         {
-            Destroy(gameObject);
+ 
             Instantiate(shield, transform.position, Quaternion.identity);
+            Die();
+
         }
     }
 }

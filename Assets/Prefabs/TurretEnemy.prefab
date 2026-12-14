@@ -165,6 +165,7 @@ MonoBehaviour:
   speed: 0
   audioSource: {fileID: 4260299200023414172}
   laser: {fileID: 8300000, guid: e0894d72d41ebbe49b525ac71176337b, type: 3}
+  thud: {fileID: 8300000, guid: 1c9523f374a5e0446bbb5510b7cb49a3, type: 3}
   firePoint: {fileID: 0}
   timerText: {fileID: 0}
   targetPosition: {x: 0, y: 0}
@@ -213,7 +214,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.108
+  m_Volume: 0.357
   m_Pitch: 1
   Loop: 0
   Mute: 0

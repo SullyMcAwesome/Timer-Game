@@ -14,7 +14,7 @@ public class Bullet : MonoBehaviour
         
          Vector2 screenPosition = Mouse.current.position.ReadValue();
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
-        Vector2 direction = (Vector2)mouseWorldPosition - (Vector2)transform.position;
+        Vector2 direction = ((Vector2)mouseWorldPosition - (Vector2)transform.position).normalized;
         Vector3 finalVelocity = new Vector3(direction.x, direction.y, 0);
         rb.linearVelocity = finalVelocity * speed;
     }

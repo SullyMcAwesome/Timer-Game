@@ -37,7 +37,8 @@ public class MobileEnemyController : PlayerController
             shootCooldown = Random.Range(2, 3);
         }
         if (lifetimer <= 0) {
-            Destroy(gameObject);
+
+            Die();
         }
         if (Vector2.Distance(transform.position, targetPosition) < 0.1f)
         {
@@ -61,6 +62,11 @@ public class MobileEnemyController : PlayerController
         {
             TakeDamage();
         }
+    }
+
+    public void Die() {
+        AudioSource.PlayClipAtPoint(thud, transform.position);
+        Destroy(gameObject);
     }
     public void PickNewTarget()
     {

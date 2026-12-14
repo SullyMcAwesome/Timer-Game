@@ -170,5 +170,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 204bc33111e1c7f4b8ae7b975feaf4dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  speed: 7
+  speed: 15
   rb: {fileID: 4891219822793348373}

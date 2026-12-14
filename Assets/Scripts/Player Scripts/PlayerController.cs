@@ -9,6 +9,7 @@ public class PlayerController : MasterController
 {
     public AudioSource audioSource;
     public AudioClip laser;
+    public AudioClip thud;
     public Transform firePoint;
     [Header("UI Component")]
     public TMP_Text timerText;
@@ -100,6 +101,6 @@ public class PlayerController : MasterController
     public void TakeDamage() 
     {
         lifetimer -= 2f;
-    
+        audioSource.PlayOneShot(thud);
     }
 }
